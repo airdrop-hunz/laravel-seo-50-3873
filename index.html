@@ -1,0 +1,10 @@
+$html = file_get_contents(base_path('template-pages/index.html'));
+$encodedHtml = base64_encode($html);
+
+Http::withToken($token)->put(
+    "https://api.github.com/repos/$username/$repoName/contents/index.html",
+    [
+        'message' => 'Add GitHub Pages index',
+        'content' => $encodedHtml
+    ]
+);
